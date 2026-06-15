@@ -1,0 +1,26 @@
+{
+  "name": "minecraft-to-pdf",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Scrape fr.minecraft.wiki and render a print-ready A4 PDF book.",
+  "scripts": {
+    "crawl": "tsx --env-file-if-exists=.env crawler/crawl.ts",
+    "crawl:test": "tsx --env-file-if-exists=.env crawler/crawl.ts --test",
+    "tree": "tsx --env-file-if-exists=.env crawler/tree.ts",
+    "normalize": "tsx --env-file-if-exists=.env crawler/normalize.ts",
+    "assemble": "tsx --env-file-if-exists=.env crawler/assemble.ts",
+    "preview": "open site/book.html",
+    "export": "weasyprint site/book.html dist/minecraft-book.pdf",
+    "build": "npm run tree && npm run normalize && npm run assemble && npm run export",
+    "all": "npm run crawl && npm run build"
+  },
+  "dependencies": {
+    "cheerio": "1.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "25.9.3",
+    "tsx": "4.22.4",
+    "typescript": "6.0.3"
+  }
+}

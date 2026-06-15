@@ -1,0 +1,771 @@
+[
+  {
+    "slug": "commerce",
+    "title": "Commerce",
+    "anchor": "chap-commerce",
+    "sourceUrl": "https://fr.minecraft.wiki/w/Commerce",
+    "revId": 375898,
+    "depth": 0,
+    "children": [
+      {
+        "slug": "armurier",
+        "title": "Armurier",
+        "anchor": "art-armurier",
+        "sourceUrl": "https://fr.minecraft.wiki/w/Armurier",
+        "revId": 362914,
+        "depth": 1,
+        "children": []
+      },
+      {
+        "slug": "baies-sucrees",
+        "title": "Baies sucrées",
+        "anchor": "art-baies-sucrees",
+        "sourceUrl": "https://fr.minecraft.wiki/w/Baies_sucr%C3%A9es",
+        "revId": 368521,
+        "depth": 1,
+        "children": []
+      },
+      {
+        "slug": "berger",
+        "title": "Berger",
+        "anchor": "art-berger",
+        "sourceUrl": "https://fr.minecraft.wiki/w/Berger",
+        "revId": 357454,
+        "depth": 1,
+        "children": []
+      },
+      {
+        "slug": "bibliothecaire",
+        "title": "Bibliothécaire",
+        "anchor": "art-bibliothecaire",
+        "sourceUrl": "https://fr.minecraft.wiki/w/Biblioth%C3%A9caire",
+        "revId": 371802,
+        "depth": 1,
+        "children": []
+      },
+      {
+        "slug": "bibliotheque",
+        "title": "Bibliothèque",
+        "anchor": "art-bibliotheque",
+        "sourceUrl": "https://fr.minecraft.wiki/w/Biblioth%C3%A8que",
+        "revId": 358852,
+        "depth": 1,
+        "children": []
+      },
+      {
+        "slug": "ble",
+        "title": "Blé",
+        "anchor": "art-ble",
+        "sourceUrl": "https://fr.minecraft.wiki/w/Bl%C3%A9",
+        "revId": 347120,
+        "depth": 1,
+        "children": []
+      },
+      {
+        "slug": "bloc-d-algues-sechees",
+        "title": "Bloc d'algues séchées",
+        "anchor": "art-bloc-d-algues-sechees",
+        "sourceUrl": "https://fr.minecraft.wiki/w/Bloc_d'algues_s%C3%A9ch%C3%A9es",
+        "revId": 358069,
+        "depth": 1,
+        "children": []
+      },
+      {
+        "slug": "boeuf-cru",
+        "title": "Boeuf cru",
+        "anchor": "art-boeuf-cru",
+        "sourceUrl": "https://fr.minecraft.wiki/w/Boeuf_cru",
+        "revId": 359616,
+        "depth": 1,
+        "children": []
+      },
+      {
+        "slug": "boucher",
+        "title": "Boucher",
+        "anchor": "art-boucher",
+        "sourceUrl": "https://fr.minecraft.wiki/w/Boucher",
+        "revId": 362916,
+        "depth": 1,
+        "children": []
+      },
+      {
+        "slug": "bouclier",
+        "title": "Bouclier",
+        "anchor": "art-bouclier",
+        "sourceUrl": "https://fr.minecraft.wiki/w/Bouclier",
+        "revId": 368473,
+        "depth": 1,
+        "children": []
+      },
+      {
+        "slug": "boussole",
+        "title": "Boussole",
+        "anchor": "art-boussole",
+        "sourceUrl": "https://fr.minecraft.wiki/w/Boussole",
+        "revId": 368406,
+        "depth": 1,
+        "children": []
+      },
+      {
+        "slug": "cadre",
+        "title": "Cadre",
+        "anchor": "art-cadre",
+        "sourceUrl": "https://fr.minecraft.wiki/w/Cadre",
+        "revId": 371337,
+        "depth": 1,
+        "children": []
+      },
+      {
+        "slug": "carotte",
+        "title": "Carotte",
+        "anchor": "art-carotte",
+        "sourceUrl": "https://fr.minecraft.wiki/w/Carotte",
+        "revId": 361143,
+        "depth": 1,
+        "children": []
+      },
+      {
+        "slug": "carte-d-exploration",
+        "title": "Carte d'exploration",
+        "anchor": "art-carte-d-exploration",
+        "sourceUrl": "https://fr.minecraft.wiki/w/Carte_d'exploration",
+        "revId": 371676,
+        "depth": 1,
+        "children": []
+      },
+      {
+        "slug": "cartographe",
+        "title": "Cartographe",
+        "anchor": "art-cartographe",
+        "sourceUrl": "https://fr.minecraft.wiki/w/Cartographe",
+        "revId": 363031,
+        "depth": 1,
+        "children": []
+      },
+      {
+        "slug": "charbon",
+        "title": "Charbon",
+        "anchor": "art-charbon",
+        "sourceUrl": "https://fr.minecraft.wiki/w/Charbon",
+        "revId": 356614,
+        "depth": 1,
+        "children": []
+      },
+      {
+        "slug": "cisailles",
+        "title": "Cisailles",
+        "anchor": "art-cisailles",
+        "sourceUrl": "https://fr.minecraft.wiki/w/Cisailles",
+        "revId": 368423,
+        "depth": 1,
+        "children": []
+      },
+      {
+        "slug": "cloche",
+        "title": "Cloche",
+        "anchor": "art-cloche",
+        "sourceUrl": "https://fr.minecraft.wiki/w/Cloche",
+        "revId": 369025,
+        "depth": 1,
+        "children": []
+      },
+      {
+        "slug": "composteur",
+        "title": "Composteur",
+        "anchor": "art-composteur",
+        "sourceUrl": "https://fr.minecraft.wiki/w/Composteur",
+        "revId": 369645,
+        "depth": 1,
+        "children": []
+      },
+      {
+        "slug": "cotelette-de-porc-crue",
+        "title": "Côtelette de porc crue",
+        "anchor": "art-cotelette-de-porc-crue",
+        "sourceUrl": "https://fr.minecraft.wiki/w/C%C3%B4telette_de_porc_crue",
+        "revId": 361236,
+        "depth": 1,
+        "children": []
+      },
+      {
+        "slug": "cotelette-de-porc-cuite",
+        "title": "Côtelette de porc cuite",
+        "anchor": "art-cotelette-de-porc-cuite",
+        "sourceUrl": "https://fr.minecraft.wiki/w/C%C3%B4telette_de_porc_cuite",
+        "revId": 361195,
+        "depth": 1,
+        "children": []
+      },
+      {
+        "slug": "diamant",
+        "title": "Diamant",
+        "anchor": "art-diamant",
+        "sourceUrl": "https://fr.minecraft.wiki/w/Diamant",
+        "revId": 375565,
+        "depth": 1,
+        "children": []
+      },
+      {
+        "slug": "emeraude",
+        "title": "Émeraude",
+        "anchor": "art-emeraude",
+        "sourceUrl": "https://fr.minecraft.wiki/w/%C3%89meraude",
+        "revId": 355972,
+        "depth": 1,
+        "children": []
+      },
+      {
+        "slug": "fermier",
+        "title": "Fermier",
+        "anchor": "art-fermier",
+        "sourceUrl": "https://fr.minecraft.wiki/w/Fermier",
+        "revId": 363236,
+        "depth": 1,
+        "children": []
+      },
+      {
+        "slug": "fumoir",
+        "title": "Fumoir",
+        "anchor": "art-fumoir",
+        "sourceUrl": "https://fr.minecraft.wiki/w/Fumoir",
+        "revId": 369017,
+        "depth": 1,
+        "children": []
+      },
+      {
+        "slug": "haut-fourneau",
+        "title": "Haut fourneau",
+        "anchor": "art-haut-fourneau",
+        "sourceUrl": "https://fr.minecraft.wiki/w/Haut_fourneau",
+        "revId": 374396,
+        "depth": 1,
+        "children": []
+      },
+      {
+        "slug": "laine",
+        "title": "Laine",
+        "anchor": "art-laine",
+        "sourceUrl": "https://fr.minecraft.wiki/w/Laine",
+        "revId": 358250,
+        "depth": 1,
+        "children": []
+      },
+      {
+        "slug": "lanterne",
+        "title": "Lanterne",
+        "anchor": "art-lanterne",
+        "sourceUrl": "https://fr.minecraft.wiki/w/Lanterne",
+        "revId": 370373,
+        "depth": 1,
+        "children": []
+      },
+      {
+        "slug": "lapin-cru",
+        "title": "Lapin cru",
+        "anchor": "art-lapin-cru",
+        "sourceUrl": "https://fr.minecraft.wiki/w/Lapin_cru",
+        "revId": 369464,
+        "depth": 1,
+        "children": []
+      },
+      {
+        "slug": "lingot-de-fer",
+        "title": "Lingot de fer",
+        "anchor": "art-lingot-de-fer",
+        "sourceUrl": "https://fr.minecraft.wiki/w/Lingot_de_fer",
+        "revId": 359465,
+        "depth": 1,
+        "children": []
+      },
+      {
+        "slug": "livre",
+        "title": "Livre",
+        "anchor": "art-livre",
+        "sourceUrl": "https://fr.minecraft.wiki/w/Livre",
+        "revId": 361733,
+        "depth": 1,
+        "children": []
+      },
+      {
+        "slug": "livre-enchante",
+        "title": "Livre enchanté",
+        "anchor": "art-livre-enchante",
+        "sourceUrl": "https://fr.minecraft.wiki/w/Livre_enchant%C3%A9",
+        "revId": 360590,
+        "depth": 1,
+        "children": []
+      },
+      {
+        "slug": "livre-et-plume",
+        "title": "Livre et plume",
+        "anchor": "art-livre-et-plume",
+        "sourceUrl": "https://fr.minecraft.wiki/w/Livre_et_plume",
+        "revId": 368444,
+        "depth": 1,
+        "children": []
+      },
+      {
+        "slug": "metier-a-tisser",
+        "title": "Métier à tisser",
+        "anchor": "art-metier-a-tisser",
+        "sourceUrl": "https://fr.minecraft.wiki/w/M%C3%A9tier_%C3%A0_tisser",
+        "revId": 369006,
+        "depth": 1,
+        "children": []
+      },
+      {
+        "slug": "montre",
+        "title": "Montre",
+        "anchor": "art-montre",
+        "sourceUrl": "https://fr.minecraft.wiki/w/Montre",
+        "revId": 371240,
+        "depth": 1,
+        "children": []
+      },
+      {
+        "slug": "motif-de-banniere",
+        "title": "Motif de bannière",
+        "anchor": "art-motif-de-banniere",
+        "sourceUrl": "https://fr.minecraft.wiki/w/Motif_de_banni%C3%A8re",
+        "revId": 372678,
+        "depth": 1,
+        "children": []
+      },
+      {
+        "slug": "mouton-cru",
+        "title": "Mouton cru",
+        "anchor": "art-mouton-cru",
+        "sourceUrl": "https://fr.minecraft.wiki/w/Mouton_cru",
+        "revId": 359620,
+        "depth": 1,
+        "children": []
+      },
+      {
+        "slug": "papier",
+        "title": "Papier",
+        "anchor": "art-papier",
+        "sourceUrl": "https://fr.minecraft.wiki/w/Papier",
+        "revId": 347109,
+        "depth": 1,
+        "children": []
+      },
+      {
+        "slug": "poche-d-encre",
+        "title": "Poche d'encre",
+        "anchor": "art-poche-d-encre",
+        "sourceUrl": "https://fr.minecraft.wiki/w/Poche_d'encre",
+        "revId": 369466,
+        "depth": 1,
+        "children": []
+      },
+      {
+        "slug": "pomme-de-terre",
+        "title": "Pomme de terre",
+        "anchor": "art-pomme-de-terre",
+        "sourceUrl": "https://fr.minecraft.wiki/w/Pomme_de_terre",
+        "revId": 359631,
+        "depth": 1,
+        "children": []
+      },
+      {
+        "slug": "poulet-cru",
+        "title": "Poulet cru",
+        "anchor": "art-poulet-cru",
+        "sourceUrl": "https://fr.minecraft.wiki/w/Poulet_cru",
+        "revId": 359623,
+        "depth": 1,
+        "children": []
+      },
+      {
+        "slug": "poulet-roti",
+        "title": "Poulet rôti",
+        "anchor": "art-poulet-roti",
+        "sourceUrl": "https://fr.minecraft.wiki/w/Poulet_r%C3%B4ti",
+        "revId": 359634,
+        "depth": 1,
+        "children": []
+      },
+      {
+        "slug": "pupitre",
+        "title": "Pupitre",
+        "anchor": "art-pupitre",
+        "sourceUrl": "https://fr.minecraft.wiki/w/Pupitre",
+        "revId": 369064,
+        "depth": 1,
+        "children": []
+      },
+      {
+        "slug": "ragout-de-lapin",
+        "title": "Ragoût de lapin",
+        "anchor": "art-ragout-de-lapin",
+        "sourceUrl": "https://fr.minecraft.wiki/w/Rago%C3%BBt_de_lapin",
+        "revId": 368471,
+        "depth": 1,
+        "children": []
+      },
+      {
+        "slug": "seau-de-lave",
+        "title": "Seau de lave",
+        "anchor": "art-seau-de-lave",
+        "sourceUrl": "https://fr.minecraft.wiki/w/Seau_de_lave",
+        "revId": 373944,
+        "depth": 1,
+        "children": []
+      },
+      {
+        "slug": "table-de-cartographie",
+        "title": "Table de cartographie",
+        "anchor": "art-table-de-cartographie",
+        "sourceUrl": "https://fr.minecraft.wiki/w/Table_de_cartographie",
+        "revId": 358854,
+        "depth": 1,
+        "children": []
+      },
+      {
+        "slug": "tableau",
+        "title": "Tableau",
+        "anchor": "art-tableau",
+        "sourceUrl": "https://fr.minecraft.wiki/w/Tableau",
+        "revId": 368412,
+        "depth": 1,
+        "children": []
+      },
+      {
+        "slug": "teinture-blanche",
+        "title": "Teinture blanche",
+        "anchor": "art-teinture-blanche",
+        "sourceUrl": "https://fr.minecraft.wiki/w/Teinture_blanche",
+        "revId": 365898,
+        "depth": 1,
+        "children": []
+      },
+      {
+        "slug": "teinture-bleu-clair",
+        "title": "Teinture bleu clair",
+        "anchor": "art-teinture-bleu-clair",
+        "sourceUrl": "https://fr.minecraft.wiki/w/Teinture_bleu_clair",
+        "revId": 365996,
+        "depth": 1,
+        "children": []
+      },
+      {
+        "slug": "teinture-bleue",
+        "title": "Teinture bleue",
+        "anchor": "art-teinture-bleue",
+        "sourceUrl": "https://fr.minecraft.wiki/w/Teinture_bleue",
+        "revId": 359012,
+        "depth": 1,
+        "children": []
+      },
+      {
+        "slug": "teinture-cyan",
+        "title": "Teinture cyan",
+        "anchor": "art-teinture-cyan",
+        "sourceUrl": "https://fr.minecraft.wiki/w/Teinture_cyan",
+        "revId": 358999,
+        "depth": 1,
+        "children": []
+      },
+      {
+        "slug": "teinture-gris-clair",
+        "title": "Teinture gris clair",
+        "anchor": "art-teinture-gris-clair",
+        "sourceUrl": "https://fr.minecraft.wiki/w/Teinture_gris_clair",
+        "revId": 373640,
+        "depth": 1,
+        "children": []
+      },
+      {
+        "slug": "teinture-grise",
+        "title": "Teinture grise",
+        "anchor": "art-teinture-grise",
+        "sourceUrl": "https://fr.minecraft.wiki/w/Teinture_grise",
+        "revId": 359267,
+        "depth": 1,
+        "children": []
+      },
+      {
+        "slug": "teinture-jaune",
+        "title": "Teinture jaune",
+        "anchor": "art-teinture-jaune",
+        "sourceUrl": "https://fr.minecraft.wiki/w/Teinture_jaune",
+        "revId": 369913,
+        "depth": 1,
+        "children": []
+      },
+      {
+        "slug": "teinture-magenta",
+        "title": "Teinture magenta",
+        "anchor": "art-teinture-magenta",
+        "sourceUrl": "https://fr.minecraft.wiki/w/Teinture_magenta",
+        "revId": 359002,
+        "depth": 1,
+        "children": []
+      },
+      {
+        "slug": "teinture-marron",
+        "title": "Teinture marron",
+        "anchor": "art-teinture-marron",
+        "sourceUrl": "https://fr.minecraft.wiki/w/Teinture_marron",
+        "revId": 360146,
+        "depth": 1,
+        "children": []
+      },
+      {
+        "slug": "teinture-noire",
+        "title": "Teinture noire",
+        "anchor": "art-teinture-noire",
+        "sourceUrl": "https://fr.minecraft.wiki/w/Teinture_noire",
+        "revId": 371052,
+        "depth": 1,
+        "children": []
+      },
+      {
+        "slug": "teinture-orange",
+        "title": "Teinture orange",
+        "anchor": "art-teinture-orange",
+        "sourceUrl": "https://fr.minecraft.wiki/w/Teinture_orange",
+        "revId": 359132,
+        "depth": 1,
+        "children": []
+      },
+      {
+        "slug": "teinture-rose",
+        "title": "Teinture rose",
+        "anchor": "art-teinture-rose",
+        "sourceUrl": "https://fr.minecraft.wiki/w/Teinture_rose",
+        "revId": 360540,
+        "depth": 1,
+        "children": []
+      },
+      {
+        "slug": "teinture-rouge",
+        "title": "Teinture rouge",
+        "anchor": "art-teinture-rouge",
+        "sourceUrl": "https://fr.minecraft.wiki/w/Teinture_rouge",
+        "revId": 360542,
+        "depth": 1,
+        "children": []
+      },
+      {
+        "slug": "teinture-vert-clair",
+        "title": "Teinture vert clair",
+        "anchor": "art-teinture-vert-clair",
+        "sourceUrl": "https://fr.minecraft.wiki/w/Teinture_vert_clair",
+        "revId": 361445,
+        "depth": 1,
+        "children": []
+      },
+      {
+        "slug": "teinture-verte",
+        "title": "Teinture verte",
+        "anchor": "art-teinture-verte",
+        "sourceUrl": "https://fr.minecraft.wiki/w/Teinture_verte",
+        "revId": 364355,
+        "depth": 1,
+        "children": []
+      },
+      {
+        "slug": "teinture-violette",
+        "title": "Teinture violette",
+        "anchor": "art-teinture-violette",
+        "sourceUrl": "https://fr.minecraft.wiki/w/Teinture_violette",
+        "revId": 359384,
+        "depth": 1,
+        "children": []
+      },
+      {
+        "slug": "verre",
+        "title": "Verre",
+        "anchor": "art-verre",
+        "sourceUrl": "https://fr.minecraft.wiki/w/Verre",
+        "revId": 370370,
+        "depth": 1,
+        "children": []
+      },
+      {
+        "slug": "vitre",
+        "title": "Vitre",
+        "anchor": "art-vitre",
+        "sourceUrl": "https://fr.minecraft.wiki/w/Vitre",
+        "revId": 374002,
+        "depth": 1,
+        "children": []
+      }
+    ]
+  },
+  {
+    "slug": "alchimie",
+    "title": "Alchimie",
+    "anchor": "chap-alchimie",
+    "sourceUrl": "https://fr.minecraft.wiki/w/Alchimie",
+    "revId": 372552,
+    "depth": 0,
+    "children": []
+  },
+  {
+    "slug": "enchantement",
+    "title": "Enchantement",
+    "anchor": "chap-enchantement",
+    "sourceUrl": "https://fr.minecraft.wiki/w/Enchantement",
+    "revId": 376171,
+    "depth": 0,
+    "children": [
+      {
+        "slug": "bottes",
+        "title": "Bottes",
+        "anchor": "art-bottes",
+        "sourceUrl": "https://fr.minecraft.wiki/w/Bottes",
+        "revId": 365499,
+        "depth": 1,
+        "children": []
+      },
+      {
+        "slug": "casque",
+        "title": "Casque",
+        "anchor": "art-casque",
+        "sourceUrl": "https://fr.minecraft.wiki/w/Casque",
+        "revId": 370022,
+        "depth": 1,
+        "children": []
+      },
+      {
+        "slug": "jambieres",
+        "title": "Jambières",
+        "anchor": "art-jambieres",
+        "sourceUrl": "https://fr.minecraft.wiki/w/Jambi%C3%A8res",
+        "revId": 363889,
+        "depth": 1,
+        "children": []
+      },
+      {
+        "slug": "plastron",
+        "title": "Plastron",
+        "anchor": "art-plastron",
+        "sourceUrl": "https://fr.minecraft.wiki/w/Plastron",
+        "revId": 372369,
+        "depth": 1,
+        "children": []
+      }
+    ]
+  },
+  {
+    "slug": "creature",
+    "title": "Créature",
+    "anchor": "chap-creature",
+    "sourceUrl": "https://fr.minecraft.wiki/w/Cr%C3%A9ature",
+    "revId": 374370,
+    "depth": 0,
+    "children": []
+  },
+  {
+    "slug": "bloc",
+    "title": "Bloc",
+    "anchor": "chap-bloc",
+    "sourceUrl": "https://fr.minecraft.wiki/w/Bloc",
+    "revId": 375858,
+    "depth": 0,
+    "children": [
+      {
+        "slug": "bougie",
+        "title": "Bougie",
+        "anchor": "art-bougie",
+        "sourceUrl": "https://fr.minecraft.wiki/w/Bougie",
+        "revId": 369906,
+        "depth": 1,
+        "children": []
+      }
+    ]
+  },
+  {
+    "slug": "objet",
+    "title": "Objet",
+    "anchor": "chap-objet",
+    "sourceUrl": "https://fr.minecraft.wiki/w/Objet",
+    "revId": 374546,
+    "depth": 0,
+    "children": [
+      {
+        "slug": "carte-objet",
+        "title": "Carte (objet)",
+        "anchor": "art-carte-objet",
+        "sourceUrl": "https://fr.minecraft.wiki/w/Carte_(objet)",
+        "revId": 366002,
+        "depth": 1,
+        "children": []
+      }
+    ]
+  },
+  {
+    "slug": "biome",
+    "title": "Biome",
+    "anchor": "chap-biome",
+    "sourceUrl": "https://fr.minecraft.wiki/w/Biome",
+    "revId": 374547,
+    "depth": 0,
+    "children": []
+  },
+  {
+    "slug": "effet",
+    "title": "Effet",
+    "anchor": "chap-effet",
+    "sourceUrl": "https://fr.minecraft.wiki/w/Effet",
+    "revId": 370030,
+    "depth": 0,
+    "children": []
+  },
+  {
+    "slug": "fabrication",
+    "title": "Fabrication",
+    "anchor": "chap-fabrication",
+    "sourceUrl": "https://fr.minecraft.wiki/w/Fabrication",
+    "revId": 376126,
+    "depth": 0,
+    "children": []
+  },
+  {
+    "slug": "cuisson",
+    "title": "Cuisson",
+    "anchor": "chap-cuisson",
+    "sourceUrl": "https://fr.minecraft.wiki/w/Cuisson",
+    "revId": 373938,
+    "depth": 0,
+    "children": []
+  },
+  {
+    "slug": "forgeage",
+    "title": "Forgeage",
+    "anchor": "chap-forgeage",
+    "sourceUrl": "https://fr.minecraft.wiki/w/Forgeage",
+    "revId": 375509,
+    "depth": 0,
+    "children": []
+  },
+  {
+    "slug": "structure",
+    "title": "Structure",
+    "anchor": "chap-structure",
+    "sourceUrl": "https://fr.minecraft.wiki/w/Structure",
+    "revId": 371271,
+    "depth": 0,
+    "children": []
+  },
+  {
+    "slug": "circuit-de-redstone",
+    "title": "Circuit de redstone",
+    "anchor": "chap-circuit-de-redstone",
+    "sourceUrl": "https://fr.minecraft.wiki/w/Circuit_de_redstone",
+    "revId": 370788,
+    "depth": 0,
+    "children": []
+  },
+  {
+    "slug": "archeologie",
+    "title": "Archéologie",
+    "anchor": "chap-archeologie",
+    "sourceUrl": "https://fr.minecraft.wiki/w/Arch%C3%A9ologie",
+    "revId": 375047,
+    "depth": 0,
+    "children": []
+  }
+]
