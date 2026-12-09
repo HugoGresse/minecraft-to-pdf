@@ -4,6 +4,7 @@ import { existsSync } from "node:fs";
 import { fetchPage } from "./mwapi.ts";
 import {
   CRAWL_DEPTH,
+  CRAWL_EXPAND,
   DENY_LIST,
   SEEDS,
   TEST_MAX_PAGES,
@@ -44,6 +45,9 @@ async function getPage(title: string, depth: number): Promise<RawPage | null> {
 async function main() {
   await mkdir(RAW_DIR, { recursive: true });
   const deny = new Set(DENY_LIST);
+  const expand = new Set(CRAWL_EXPAND);
+  const mayExpand = (title: string, depth: number) =>
+    depth < CRAWL_DEPTH && (depth > 0 || expand.size === 0 || expand.has(title));
 
   const visited = new Map<string, RawPage>();
   const queue: { title: string; depth: number }[] = SEEDS.map((t) => ({
@@ -54,6 +58,7 @@ async function main() {
 
   console.log(
     `Crawl start — depth=${CRAWL_DEPTH}, ${SEEDS.length} seeds` +
+      (expand.size ? `, expand only: ${[...expand].join(", ")}` : "") +
       (TEST_MODE ? `, TEST_MODE cap=${TEST_MAX_PAGES}` : ""),
   );
 
@@ -76,7 +81,7 @@ async function main() {
       `\r  [${visited.size}] d${depth} ${page.title.slice(0, 50).padEnd(50)}`,
     );
 
-    if (depth < CRAWL_DEPTH) {
+    if (mayExpand(page.title, depth)) {
       for (const link of page.links) {
         if (deny.has(link) || enqueued.has(link)) continue;
         if (TEST_MODE && enqueued.size >= TEST_MAX_PAGES) break;

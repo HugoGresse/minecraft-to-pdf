@@ -4,6 +4,11 @@ import { existsSync, readFileSync } from "node:fs";
 import * as cheerio from "cheerio";
 import type { CheerioAPI } from "cheerio";
 import { LICENSE, SECTION_BLOCKLIST, WIKI_HOST, slugify } from "./config.ts";
+import { sizeContentImages } from "./images.ts";
+import { dropUntranslated } from "./language.ts";
+import { printableText, replaceUnprintableGlyphs } from "./glyphs.ts";
+import { dropJunkColumns, stripTemplateLeftovers, widenDataTables } from "./tables.ts";
+import { collectTemplateStyles, flattenInlineLayout, freezeAnimations, renderMinetips } from "./wiki-ui.ts";
 import type {
   ContentDoc,
   ContentImage,
@@ -46,6 +51,12 @@ const STRIP_SELECTORS = [
   "pre.chest-json",
   ".noexcerpt",
   ".navigation-not-searchable",
+  "link", // TemplateStyles dedup markers (mw-deduplicated-inline-style)
+  ".msgbox", // wiki maintenance / edition banners
+  ".mcw-calc", // JS calculators ("Un widget interactif est en cours de chargement")
+  ".load-page", // JS-loaded transclusion stubs
+  ".embedvideo",
+  "iframe",
 ];
 
 /** Strip standalone namespaced-ID / translation-key codes (minecraft:x, item.minecraft.x). */
@@ -110,8 +121,8 @@ function extractInfobox($: CheerioAPI): Infobox | undefined {
   box.find("tr").each((_, tr) => {
     const th = $(tr).find("th").first();
     const td = $(tr).find("td").first();
-    const label = th.text().trim().replace(/\s+/g, " ");
-    const value = td.text().trim().replace(/\s+/g, " ");
+    const label = printableText(th.text().trim().replace(/\s+/g, " "));
+    const value = printableText(td.text().trim().replace(/\s+/g, " "));
     if (JUNK_LABEL.test(label)) return;
     if (th.length && !td.length && !name) name = label;
     else if (label && value) rows.push([label, value]);
@@ -210,27 +221,43 @@ function removeEmptyHeadings($: CheerioAPI): void {
 }
 
 /** Clean body, then split into sections by H2. */
-function buildSections(html: string, artSlug: string, titleToAnchor: Map<string, string>): {
+interface NormalizeContext {
+  titleToAnchor: Map<string, string>;
+  templateStyles: Map<string, string>;
+  untranslated: number;
+}
+
+function buildSections(html: string, artSlug: string, ctx: NormalizeContext): {
   sections: ContentSection[];
   images: ContentImage[];
   infobox?: Infobox;
 } {
   const $ = cheerio.load(html, null, false);
+  collectTemplateStyles($, ctx.templateStyles);
   $(STRIP_SELECTORS.join(",")).remove();
 
-  // Flatten heavy inline layout so WeasyPrint stays in simple flow.
-  $("[style]").each((_, el) => {
-    const s = $(el).attr("style") || "";
-    if (/display\s*:\s*(flex|grid)|float|position\s*:/i.test(s)) $(el).removeAttr("style");
-  });
+  flattenInlineLayout($);
+  freezeAnimations($);
+  renderMinetips($);
+  // Mob icon grid (Créature → "Liste des créatures"): drop per-card inline widths
+  // so print.css can lay the cards out as a uniform inline-block grid.
+  $(".mob-icon, .mob-face").removeAttr("style");
+  // Wiki spacer paragraphs (<p><br></p>) waste vertical space in print.
+  $("p")
+    .filter((_, p) => !$(p).text().trim() && $(p).find("img, table").length === 0)
+    .remove();
 
   const infobox = extractInfobox($);
+  dropJunkColumns($);
   stripDataTables($);
   stripIdCodes($);
+  stripTemplateLeftovers($);
+  replaceUnprintableGlyphs($);
   const images = collectImages($);
   pruneSections($);
+  ctx.untranslated += dropUntranslated($);
   removeEmptyHeadings($);
-  rewriteLinks($, titleToAnchor);
+  rewriteLinks($, ctx.titleToAnchor);
 
   // Absolutize any remaining inline image srcs.
   $("img").each((_, img) => {
@@ -238,6 +265,8 @@ function buildSections(html: string, artSlug: string, titleToAnchor: Map<string,
     if (src) $(img).attr("src", absolutize(src));
     $(img).removeAttr("srcset").removeAttr("data-src");
   });
+  sizeContentImages($, { floats: !infobox });
+  widenDataTables($);
 
   // Split top-level content into H2 sections; lead text → intro section.
   const firstChild = $.root().children().first();
@@ -264,15 +293,15 @@ function buildSections(html: string, artSlug: string, titleToAnchor: Map<string,
   return { sections, images, infobox };
 }
 
-function normalizeNode(node: TreeNode, titleToAnchor: Map<string, string>): ContentNode | null {
+function normalizeNode(node: TreeNode, ctx: NormalizeContext): ContentNode | null {
   const raw = loadRaw(node.title);
   if (!raw) {
     console.warn(`  no raw for ${node.title}`);
     return null;
   }
-  const { sections, images, infobox } = buildSections(raw.html, slugify(node.title), titleToAnchor);
+  const { sections, images, infobox } = buildSections(raw.html, slugify(node.title), ctx);
   const children = node.children
-    .map((c) => normalizeNode(c, titleToAnchor))
+    .map((c) => normalizeNode(c, ctx))
     .filter((c): c is ContentNode => c !== null);
 
   return {
@@ -309,8 +338,9 @@ async function main() {
   collectTitles(tree, titleToAnchor);
 
   // Pass 2: clean + rewrite each article.
+  const ctx: NormalizeContext = { titleToAnchor, templateStyles: new Map(), untranslated: 0 };
   const contentTree = tree
-    .map((n) => normalizeNode(n, titleToAnchor))
+    .map((n) => normalizeNode(n, ctx))
     .filter((n): n is ContentNode => n !== null);
 
   const doc: ContentDoc = {
@@ -320,12 +350,14 @@ async function main() {
       generatedAt: new Date().toISOString(),
       testMode: false,
       pageCount: countContent(contentTree),
+      templateStyles: [...ctx.templateStyles.values()],
     },
     tree: contentTree,
   };
 
   await writeFile(CONTENT_FILE, JSON.stringify(doc, null, 2));
   console.log(`Normalized ${doc.meta.pageCount} articles → ${CONTENT_FILE}`);
+  console.log(`  dropped ${ctx.untranslated} untranslated (English) table rows / list items`);
 }
 
 main().catch((e) => {

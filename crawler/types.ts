@@ -74,6 +74,8 @@ export interface ContentDoc {
     generatedAt: string;
     testMode: boolean;
     pageCount: number;
+    /** Print-safe CSS of the wiki TemplateStyles blocks used by the retained pages. */
+    templateStyles: string[];
   };
   tree: ContentNode[];
 }

@@ -9,13 +9,24 @@
     "crawl:test": "tsx --env-file-if-exists=.env crawler/crawl.ts --test",
     "tree": "tsx --env-file-if-exists=.env crawler/tree.ts",
     "normalize": "tsx --env-file-if-exists=.env crawler/normalize.ts",
+    "assets": "tsx --env-file-if-exists=.env crawler/assets.ts",
     "assemble": "tsx --env-file-if-exists=.env crawler/assemble.ts",
+    "assemble:volumes": "tsx --env-file-if-exists=.env crawler/assemble.ts --volumes layout",
+    "styles": "tsx --env-file-if-exists=.env crawler/wiki-styles.ts",
+    "test": "tsx --test crawler/*.test.ts",
     "preview": "open site/book.html",
     "export": "weasyprint site/book.html dist/minecraft-book.pdf",
-    "build": "npm run tree && npm run normalize && npm run assemble && npm run export",
-    "all": "npm run crawl && npm run build"
+    "export:volumes": "tsx crawler/export.ts",
+    "measure": "tsx crawler/measure.ts",
+    "measure:volumes": "tsx crawler/measure.ts dist/minecraft-book-*.pdf",
+    "build": "npm run tree && npm run normalize && npm run assets && npm run assemble && npm run export",
+    "build:volumes": "npm run tree && npm run normalize && npm run assets && npm run assemble:volumes && npm run export:volumes && npm run cover",
+    "all": "npm run crawl && npm run build",
+    "cover": "tsx --env-file-if-exists=.env crawler/cover.ts",
+    "check:print": "tsx crawler/pdf-audit.ts"
   },
   "dependencies": {
+    "@resvg/resvg-js": "2.6.2",
     "cheerio": "1.2.0"
   },
   "devDependencies": {

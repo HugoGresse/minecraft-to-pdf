@@ -1,51 +1,48 @@
 // CSS Paged Media for WeasyPrint (PRD §4.3). Note: target-counter(attr(href), page).
+import { PAGE_FORMAT as P } from "./config.ts";
+import { GALLERY_BOX_MM } from "./images.ts";
+
 export const PRINT_CSS = String.raw`
 /* ---- Page geometry & running furniture ---- */
 @page {
-  size: A4;
-  margin: 13mm 12mm 15mm;
+  size: ${P.size};
+  bleed: ${P.bleed}mm;
+  margin: ${P.margin.top}mm ${P.margin.outside}mm ${P.margin.bottom}mm ${P.margin.inside}mm;
   @top-center {
     content: string(chaptitle);
     font: italic 9pt "Georgia", serif;
     color: #555;
+    vertical-align: bottom;
+    padding-bottom: ${P.furnitureGap}mm;
   }
   @bottom-center {
     content: counter(page);
     font: 9pt "Georgia", serif;
     color: #555;
+    vertical-align: top;
+    padding-top: ${P.furnitureGap}mm;
   }
 }
-@page :first { /* cover: no header/number */
-  margin: 0;
+@page :left { margin-left: ${P.margin.outside}mm; margin-right: ${P.margin.inside}mm; }
+@page :right { margin-left: ${P.margin.inside}mm; margin-right: ${P.margin.outside}mm; }
+@page :first { /* credits: the printed cover is a separate file (cover.ts) */
   @top-center { content: none; }
   @bottom-center { content: none; }
 }
-@page cover { margin: 0; @top-center { content: none; } @bottom-center { content: none; } }
 
+/* Print fonts are pinned to outline fonts that cover every character of the
+   book: Georgia, then STIX Two Text (IPA, U+2010), then Apple Symbols (arrows,
+   blocks). Anything else would fall back to bitmap or "last resort" system
+   fonts, which printers reject as non-embedded. */
 html { font-size: 11pt; }
 body {
-  font-family: "Georgia", "Times New Roman", serif;
+  font-family: "Georgia", "STIX Two Text", "Apple Symbols";
   line-height: 1.42;
   color: #1a1a1a;
   hyphens: auto;
+  hyphenate-character: "-";
 }
-
-/* ---- Cover ---- */
-.cover {
-  page: cover;
-  break-after: page;
-  height: 100vh;
-  background: #1d2b1f;
-  color: #f4f1e8;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-}
-.cover-kicker { letter-spacing: .4em; text-transform: uppercase; font-size: 11pt; opacity: .7; }
-.cover-title { font-size: 64pt; margin: .1em 0; letter-spacing: .02em; }
-.cover-sub { font-size: 15pt; opacity: .85; }
-.cover-foot { margin-top: 4em; font-size: 10pt; opacity: .6; }
+code, tt, kbd, pre, samp, .nbt { font-family: "Menlo", "Apple Symbols"; }
 
 /* ---- Front matter ---- */
 .front-title { font-size: 26pt; border-bottom: 2px solid #2d4a2f; padding-bottom: .2em; margin-bottom: 1em; }
@@ -93,6 +90,7 @@ body {
 }
 .article-title { font-size: 18pt; color: #2d4a2f; margin-top: 1.2em; break-after: avoid; }
 a.source-link {
+  font-family: "Apple Symbols";
   font-size: .5em;
   vertical-align: super;
   margin-left: .35em;
@@ -109,10 +107,33 @@ img { max-width: 100%; height: auto; }
 figure { margin: .6em 0; break-inside: avoid; text-align: center; }
 figcaption, .thumbcaption { font-size: 8.5pt; color: #555; font-style: italic; }
 
+/* Content figures: width in mm set inline by crawler/images.ts. */
+figure.fig-block, figure.fig-float { max-width: 100%; }
+figure.fig-block { margin: .8em auto; }
+figure.fig-float { float: right; clear: right; margin: .2em 0 .6em 4mm; }
+figure[class*="fig-"] img { width: 100%; height: auto; }
+/* Turned a quarter anticlockwise: read by rotating the book clockwise. */
+figure.fig-poster {
+  break-before: page;
+  break-after: page;
+  margin: 0 0 0 4mm;
+  transform-origin: top left;
+  transform: rotate(-90deg) translateX(-100%);
+}
+.article-title, .chapter-title { clear: both; }
+
 /* tables */
 table { border-collapse: collapse; max-width: 100%; font-size: 9pt; break-inside: auto; }
 th, td { border: 1px solid #bbb; padding: 2px 5px; }
 tr, caption { break-inside: avoid; }
+table.wide-table { width: 100%; }
+table.dense-table { font-size: 7.5pt; }
+table.dense-table th, table.dense-table td { padding: 1px 2px; hyphens: auto; overflow-wrap: anywhere; }
+/* !important: wiki table styles are more specific and would restore auto layout. */
+table.fixed-table { width: 100% !important; table-layout: fixed !important; font-size: 7pt; }
+table.fixed-table img { max-width: 100% !important; height: auto; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+td code, th code { overflow-wrap: anywhere; white-space: normal; }
 
 /* infobox flattened to a side panel */
 .infobox-panel {
@@ -134,6 +155,12 @@ a.xref[href^="#"]::after {
   color: #555;
 }
 a.xref-icon[href^="#"]::after { content: none; }
+a.xref[data-tome]::after {
+  content: " (voir tome " attr(data-tome) ")";
+  font-size: .85em;
+  color: #555;
+}
+a.xref-icon[data-tome]::after { content: none; }
 
 /* ---- Index ---- */
 .index-letter { font-size: 15pt; color: #2d4a2f; margin: .8em 0 .2em; border-bottom: 1px solid #ccc; }
@@ -142,52 +169,59 @@ a.xref-icon[href^="#"]::after { content: none; }
 .index-list a { text-decoration: none; color: #1a1a1a; }
 .index-list a::after { content: " " target-counter(attr(href), page); color: #555; }
 
-/* ---- Crafting / smelting recipe grids (mcui template, PRD §4.2) ----
-   Built with inline-block, NOT flexbox: WeasyPrint's flex support is
-   incomplete and skews the grid. inline-block lays out a true square 3×3. */
-/* Recipe tables: normal block tables so they fit the page width and break
-   across pages (NOT inline-table/break-inside:avoid — that overflowed wide
-   list tables and left the preceding page empty). max-width clamps wide
-   list tables so flexible text columns wrap; small 2-col cards stay compact. */
+/* ---- Minecraft UI widgets (vendored wiki CSS in crawler/vendor, loaded first) ----
+   Print-only overrides: crisp pixel art, first frame of animated sprites, and
+   recipe tables that break across pages. */
 table[data-description] { width: auto; max-width: 100%; margin: .5em 0; vertical-align: top; font-size: 8.5pt; }
 table[data-description] th { background: #eef0e9; padding: 3px 8px; }
 table[data-description] td { vertical-align: middle; padding: 5px 7px; }
 table[data-description] td:first-child { line-height: 1.4; }
-table[data-description] thead { display: table-header-group; } /* repeat header per page */
+table[data-description] thead { display: table-header-group; }
+.mcui, .mcui * { box-sizing: content-box; }
+.mcui img, .invslot img, .sprite-file img { image-rendering: pixelated; }
+.mcui { margin: 2px 0; line-height: 1; }
+.animated > *:not(:first-child) { display: none; }
+.mcui-Inventory-border { display: inline-block; border: 8px solid #c6c6c6; }
 
-.mcui {
-  display: inline-block;
-  vertical-align: middle;
-  padding: 5px;
-  background: #c6c6c6;
-  border: 2px solid;
-  border-color: #fff #555 #555 #fff; /* outset bevel */
-  line-height: 0; /* kill inline whitespace between rows/slots */
-  white-space: nowrap;
-}
-.mcui-input, .mcui-arrow, .mcui-output { display: inline-block; vertical-align: middle; }
-.mcui-row { display: block; white-space: nowrap; }
-.invslot {
+/* Static tooltip standing in for the wiki's hover minetip. */
+.minetip-list { margin: 4px 0 .6em; }
+.minetip {
   display: inline-block;
   vertical-align: top;
-  box-sizing: border-box;
-  width: 34px; height: 34px;
-  background: #8b8b8b;
-  border: 2px solid;
-  border-color: #373737 #fff #fff #373737; /* inset slot bevel */
-  text-align: center;
-  line-height: 30px; /* 34 - 2*2 border → vertically center the sprite */
-  overflow: hidden;
+  margin: 0 6px 4px 0;
+  padding: 4px 6px;
+  background: #100010;
+  border: 2px solid #25005b;
+  color: #fff;
+  font-family: Minecraft, Georgia, "Apple Symbols";
+  font-size: 12px;
+  line-height: 1.25;
+  white-space: nowrap;
 }
-.invslot-item { display: inline-block; vertical-align: middle; }
-.invslot img, .invslot-item img { width: 30px; height: 30px; vertical-align: middle; image-rendering: pixelated; }
-.mcui-arrow { width: 30px; height: 34px; background: none !important; text-align: center; }
-.mcui-arrow::before { content: "→"; font-size: 24px; line-height: 34px; color: #4a4a4a; }
-.mcui-arrow img, .mcui-arrow span { display: none; } /* drop sprite-sheet arrow, use glyph */
-.mcui-output .invslot { background: #8b8b8b; }
-/* animated sprites: show only the first frame in print */
-.animated { display: inline-block; }
-.animated > *:not(:first-child) { display: none; }
+.minetip-title { display: block; color: #55ffff; }
+.minetip-line { display: block; color: #aaa; }
+.minetip-gap { display: block; height: .6em; }
+
+/* ---- Image galleries (<ul class="gallery">): grid of captioned thumbs ---- */
+ul.gallery { list-style: none; margin: .5em 0; padding: 0; font-size: 0; text-align: left; }
+li.gallerybox {
+  display: inline-block;
+  vertical-align: top;
+  width: ${GALLERY_BOX_MM}mm;
+  margin: 0 2mm 3mm 0;
+  font-size: 8pt;
+  text-align: center;
+  break-inside: avoid;
+}
+.gallerybox .thumb { margin: 0 auto; }
+.gallerybox .thumb img { max-width: 100%; height: auto; }
+.gallerytext { color: #555; font-style: italic; line-height: 1.25; padding: 1mm 1mm 0; }
+
+/* ---- Wiki sprites / schematics / NBT trees: print tweaks on the vendored CSS ---- */
+.sprite, .schematic-sprite { image-rendering: pixelated; }
+table.schematic { display: inline-table; margin: .4em 0; break-inside: avoid; }
+.treeview ul, .treeview li { list-style: none; }
+.treeview li li:last-child:not(.treeview-continue) { border-color: #fff; }
 
 /* ---- Schematic / block-layout tables (e.g. "Placement des bibliothèques") ----
    These are nested pixel-grid tables inside cells; strip our default table
@@ -200,4 +234,48 @@ td table, td table tr, td table td, td table th {
 td table img { image-rendering: pixelated; vertical-align: top; }
 .tc-yes { background: #d7f0d7 !important; }
 .tc-no { background: #f6d6d6 !important; }
+
+/* ---- Mob icon grid (Créature → "Liste des créatures") ----
+   inline-block grid (no flex/grid: WeasyPrint support incomplete). several cards
+   per line instead of one stacked block per creature. Each in-book name
+   links to its article and shows its page number under the name. */
+/* font-size:0 kills inter-card whitespace; cards are 21.5mm + .8mm margin, as
+   many per line as the column holds (7 with the gutter). */
+.mob-icon-list { margin: .4em 0 .8em; line-height: 1.15; text-align: left; font-size: 0; }
+.mob-icon {
+  display: inline-block;
+  vertical-align: top;
+  box-sizing: border-box;
+  width: 21.5mm;
+  margin: 0 .4mm 2.2mm;
+  padding: .6mm .4mm;
+  text-align: center;
+  font-size: 7.5pt;
+  break-inside: avoid;
+}
+.mob-face { height: 12mm; min-height: 0; line-height: 12mm; }
+.mob-face img {
+  width: auto;
+  height: auto;
+  max-width: 11mm;
+  max-height: 11mm;
+  vertical-align: middle;
+  image-rendering: pixelated;
+}
+.mob-name { margin-top: .6mm; hyphens: manual; }
+.mob-name a.xref { color: #1a1a1a; }
+.mob-name a.xref[href^="#"]::after {
+  content: "p. " target-counter(attr(href), page);
+  display: block;
+  font-size: 6.5pt;
+  color: #6a8a6c;
+}
+.mob-name a.xref[data-tome]::after {
+  content: "tome " attr(data-tome);
+  display: block;
+  font-size: 6.5pt;
+  color: #6a8a6c;
+}
+/* Annotation links ("[à venir]" etc.) keep the jump but no page number. */
+.mob-name sup a.xref::after { content: none; }
 `;

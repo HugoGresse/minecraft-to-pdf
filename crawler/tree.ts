@@ -2,11 +2,13 @@
 import { readFile, writeFile } from "node:fs/promises";
 import {
   ALLOW_LIST,
+  CHAPTER_CATEGORIES,
   ORDER_OVERRIDE,
   SEEDS,
   slugify,
 } from "./config.ts";
-import type { TreeNode } from "./types.ts";
+import { pickParent, type ParentContext } from "./parent.ts";
+import type { RawPage, TreeNode } from "./types.ts";
 
 const GRAPH_FILE = "data/graph.json";
 const TREE_FILE = "data/tree.json";
@@ -17,6 +19,16 @@ interface GraphNode {
   revid: number;
   sourceUrl: string;
   links: string[];
+  file: string;
+}
+
+async function categoriesOf(node: GraphNode): Promise<string[]> {
+  try {
+    const raw: RawPage = JSON.parse(await readFile(node.file, "utf8"));
+    return raw.categories;
+  } catch {
+    return [];
+  }
 }
 
 const collator = new Intl.Collator("fr", { sensitivity: "base" });
@@ -54,6 +66,13 @@ async function main() {
   // ties broken by allow-list, then seed order, then collation.
   const childrenMap = new Map<string, string[]>();
   const rootTitles: string[] = [];
+  const ctx: ParentContext = {
+    depthOf: (t) => byTitle.get(t)!.depth,
+    seedRank,
+    allowRank,
+    chapterCategories: CHAPTER_CATEGORIES,
+    roots: new Set(nodes.filter((n) => n.depth === 0).map((n) => n.title)),
+  };
 
   for (const n of nodes) {
     if (n.depth === 0) {
@@ -63,7 +82,7 @@ async function main() {
     const candidates = (parentsOf.get(n.title) ?? []).filter(
       (p) => byTitle.get(p)!.depth < n.depth,
     );
-    const chosen = pickParent(candidates, byTitle, seedRank, allowRank);
+    const chosen = pickParent(candidates, await categoriesOf(n), ctx);
     if (chosen) {
       (childrenMap.get(chosen) ?? childrenMap.set(chosen, []).get(chosen)!).push(n.title);
     } else {
@@ -100,27 +119,6 @@ async function main() {
   for (const r of roots) {
     console.log(`  ${r.title} (${countNodes([r]) - 1} descendants)`);
   }
-}
-
-function pickParent(
-  candidates: string[],
-  byTitle: Map<string, GraphNode>,
-  seedRank: Map<string, number>,
-  allowRank: Map<string, number>,
-): string | null {
-  if (candidates.length === 0) return null;
-  return [...new Set(candidates)].sort((a, b) => {
-    const da = byTitle.get(a)!.depth;
-    const db = byTitle.get(b)!.depth;
-    if (da !== db) return da - db;
-    const aa = allowRank.get(a) ?? Infinity;
-    const ab = allowRank.get(b) ?? Infinity;
-    if (aa !== ab) return aa - ab;
-    const sa = seedRank.get(a) ?? Infinity;
-    const sb = seedRank.get(b) ?? Infinity;
-    if (sa !== sb) return sa - sb;
-    return collator.compare(a, b);
-  })[0];
 }
 
 function orderChildren(
